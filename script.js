@@ -1,5 +1,9 @@
+// Frontend (MindScore website)
+const FRONTEND_URL = "https://mental-health-prediction-score-1-9chc.onrender.com";
+
+// Backend (FastAPI prediction API)
 const API_URL = "https://mental-health-prediction-score-yvp6.onrender.com/predict";
-const API_URL = "https://mental-health-prediction-score-yvp6.onrender.com";
+
 const TIMEOUT_MS = 15000;
 
 const $ = (id) => document.getElementById(id);
