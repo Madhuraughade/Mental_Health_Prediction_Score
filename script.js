@@ -1,4 +1,5 @@
 const API_URL = "https://mental-health-prediction-score-yvp6.onrender.com/predict";
+const API_URL = "https://mental-health-prediction-score-yvp6.onrender.com";
 const TIMEOUT_MS = 15000;
 
 const $ = (id) => document.getElementById(id);
@@ -154,3 +155,9 @@ form.addEventListener("reset", () => {
   form.querySelectorAll(".field").forEach(clearFieldError);
   panel.dataset.state = "idle";
 });
+
+
+
+// Component	URL
+// Frontend (MindScore website)	  https://mental-health-prediction-score-1-9chc.onrender.com
+// Backend (FastAPI)            	https://mental-health-prediction-score-yvp6.onrender.com
