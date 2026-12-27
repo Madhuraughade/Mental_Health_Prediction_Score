@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindScore | Student Mental Health Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="badge">Machine Learning Powered</span>
+    <h1>Mind<span>Score</span></h1>
+    <p>Tell us about your daily habits to predict your mental health score.</p>
+  </header>
+
+  <main>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="10" max="100" step="1" placeholder="10 to 100">
+          </div>
+          <div class="field">
+            <span class="label">Gender</span>
+            <div class="chips" data-name="gender" data-options="Male,Female"></div>
+          </div>
+          <div class="field">
+            <label for="country">Country</label>
+            <select id="country" name="country" data-options="India,USA,Canada,Australia,UK,Germany,Mexico,Turkey,France,Other"></select>
+          </div>
+          <div class="field">
+            <label for="academic_level">Academic level</label>
+            <select id="academic_level" name="academic_level" data-options="High School,Undergraduate,Graduate"></select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Social media</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="most_used_platform">Most used platform</label>
+            <select id="most_used_platform" name="most_used_platform" data-options="Facebook,LinkedIn,Instagram,Snapchat,Twitter,YouTube,TikTok,LINE,KakaoTalk,VKontakte,WhatsApp,WeChat"></select>
+          </div>
+          <div class="field">
+            <label for="purpose_of_use">Purpose of use</label>
+            <select id="purpose_of_use" name="purpose_of_use" data-options="Networking,Education,Entertainment,News"></select>
+          </div>
+          <div class="field">
+            <label for="avg_daily_usage_hours">Average daily usage (hours)</label>
+            <input id="avg_daily_usage_hours" name="avg_daily_usage_hours" type="number" min="0" max="24" step="any" placeholder="0 to 24">
+          </div>
+          <div class="field">
+            <label for="daily_unlocks">Daily phone unlocks</label>
+            <input id="daily_unlocks" name="daily_unlocks" type="number" min="0" step="1" placeholder="e.g. 60">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Lifestyle</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="study_hours">Study hours per day</label>
+            <input id="study_hours" name="study_hours" type="number" min="0" max="24" step="any" placeholder="0 to 24">
+          </div>
+          <div class="field">
+            <label for="physical_activity_hours">Physical activity (hours)</label>
+            <input id="physical_activity_hours" name="physical_activity_hours" type="number" min="0" max="24" step="any" placeholder="0 to 24">
+          </div>
+          <div class="field">
+            <label for="sleep_hours_per_night">Sleep per night (hours)</label>
+            <input id="sleep_hours_per_night" name="sleep_hours_per_night" type="number" min="0" max="24" step="any" placeholder="0 to 24">
+          </div>
+          <div class="field">
+            <span class="label">Stress level</span>
+            <div class="chips" data-name="stress_level" data-options="Low,Medium,High,Very High"></div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" id="submit">Predict my score</button>
+        <button type="reset" class="ghost">Reset</button>
+      </div>
+    </form>
+
+    <aside id="panel" data-state="idle" aria-live="polite">
+      <div class="view idle">
+        <div class="icon">🧠</div>
+        <h2>Your result</h2>
+        <p>Complete the form and your predicted score will appear here.</p>
+      </div>
+      <div class="view loading">
+        <div class="spinner"></div>
+        <p>Analyzing your habits…</p>
+      </div>
+      <div class="view result">
+        <h2>Predicted mental health score</h2>
+        <div class="gauge">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52"></circle>
+            <circle id="arc" cx="60" cy="60" r="52" pathLength="100"></circle>
+          </svg>
+          <div><strong id="score">0</strong><small>out of 10</small></div>
+        </div>
+        <p class="note">This is a statistical estimate from a student project, not a medical diagnosis. If you're struggling, please talk to someone you trust or a mental health professional.</p>
+      </div>
+      <div class="view error">
+        <div class="icon">⚠️</div>
+        <h2 id="errorTitle"></h2>
+        <ul id="errorList"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
