@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:2200";
+const API_URL = "https://mental-health-prediction-score-yvp6.onrender.com";
 const TIMEOUT_MS = 15000;
 
 const $ = (id) => document.getElementById(id);
